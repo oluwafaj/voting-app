@@ -1,9 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: result
+  namespace: roadcon
   labels:
     app: result
-  name: result
 spec:
   replicas: 1
   selector:
@@ -15,8 +16,8 @@ spec:
         app: result
     spec:
       containers:
-      - image: dockersamples/examplevotingapp_result
-        name: result
-        ports:
-        - containerPort: 80
-          name: result
+        - name: result
+          image: voteappcr.azurecr.io/result:latest
+          ports:
+            - name: result
+              containerPort: 80
