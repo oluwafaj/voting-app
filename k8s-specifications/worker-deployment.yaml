@@ -1,9 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: worker
+  namespace: roadcon
   labels:
     app: worker
-  name: worker
 spec:
   replicas: 1
   selector:
@@ -15,5 +16,12 @@ spec:
         app: worker
     spec:
       containers:
-      - image: voteappcr.azurecr.io/worker:latest
-        name: worker
+        - name: worker
+          image: voteappcr.azurecr.io/worker:latest
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
