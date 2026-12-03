@@ -1,9 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: vote
+  namespace: roadcon
   labels:
     app: vote
-  name: vote
 spec:
   replicas: 1
   selector:
@@ -15,8 +16,15 @@ spec:
         app: vote
     spec:
       containers:
-      - image: voteappcr.azurecr.io/vote:latest
-        name: vote
-        ports:
-        - containerPort: 80
-          name: vote
+        - name: vote
+          image: voteappcr.azurecr.io/vote:latest
+          ports:
+            - name: vote
+              containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
