@@ -34,10 +34,12 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Build and push worker image to ACR
+      - name: Build and push result image to ACR
         run: |
+          az account set --subscription "${{ secrets.AZURE_SUBSCRIPTION_ID }}"
           az acr build \
+            --resource-group Roadcon-rg \
             --registry voteappcr \
-            --image voteappcr.azurecr.io/worker:latest \
-            --image voteappcr.azurecr.io/worker:${{ github.sha }} \
-            ./worker
+            --image voteappcr.azurecr.io/result:latest \
+            --image voteappcr.azurecr.io/result:${{ github.sha }} \
+            ./result
